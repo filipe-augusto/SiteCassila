@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segurança do Trabalho & Engenharia | LTCAT, PGR, Laudos, CIPA, ART e Treinamentos</title>
+<meta name="description" content="Segurança do trabalho, engenharia do trabalho e engenharia civil: treinamentos SST, LTCAT, PGR, laudo de insalubridade, implantação de CIPA, emissão de ART e vistorias técnicas.">
+<meta name="theme-color" content="#070b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+
+<style>
+:root{
+  --bg:#070b14; --bg2:#0c1220; --card:rgba(18,26,44,.62); --line:rgba(255,255,255,.09);
+  --txt:#e8edf7; --mut:#9aa7c0; --amber:#ffb400; --amber2:#ff7a00; --cyan:#22d3ee; --green:#34d399;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;transition:opacity .6s}
+.fallback{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 70% 30%,#14233f,transparent),var(--bg)}
+main,header,footer{position:relative;z-index:2}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{padding:120px 0;position:relative}
+
+/* NAV */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s}
+header.scrolled{background:rgba(7,11,20,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--amber),var(--amber2));display:grid;place-items:center;color:#111;font-style:normal;font-weight:700;box-shadow:0 0 24px rgba(255,180,0,.45)}
+.logo small{display:block;font:400 .66rem 'Inter';color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+nav ul{display:flex;gap:30px;list-style:none;font-size:.92rem;color:var(--mut)}
+nav a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.3s;font-family:inherit}
+.btn.pri{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#14100a;box-shadow:0 10px 40px -10px rgba(255,150,0,.7)}
+.btn.pri:hover{transform:translateY(-3px);box-shadow:0 18px 50px -10px rgba(255,150,0,.9)}
+.btn.gh{border-color:var(--line);background:rgba(255,255,255,.04);color:var(--txt);backdrop-filter:blur(8px)}
+.btn.gh:hover{border-color:var(--amber);color:var(--amber)}
+.burger{display:none;background:none;border:0;color:var(--txt);font-size:1.7rem;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 90px}
+.tag{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid rgba(255,180,0,.35);background:rgba(255,180,0,.08);color:var(--amber);border-radius:999px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+.hero .wrap{position:relative}.hero .wrap::before{content:'';position:absolute;inset:-40px -60px;background:radial-gradient(70% 60% at 30% 50%,rgba(7,11,20,.75),transparent);z-index:-1;pointer-events:none}
+.hero h1{font-size:clamp(2.5rem,6.2vw,5.2rem);margin:26px 0 24px;max-width:760px}
+.grad{background:linear-gradient(100deg,var(--amber),var(--amber2) 55%,#ff4d6d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--mut);max-width:560px;margin-bottom:38px;font-weight:300}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:46px}
+.chips span{font-size:.8rem;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mut);font-family:'Space Grotesk';letter-spacing:.04em}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.3);border-radius:20px}
+.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--amber);animation:sc 1.6s infinite}
+@keyframes sc{0%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+
+/* MARQUEE */
+.marq{border-block:1px solid var(--line);background:rgba(7,11,20,.7);backdrop-filter:blur(10px);overflow:hidden;padding:20px 0;position:relative;z-index:2}
+.marq div{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;font-family:'Space Grotesk';font-size:1.1rem;color:var(--mut);text-transform:uppercase;letter-spacing:.18em}
+.marq b{color:var(--amber);font-weight:500}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* SECTION HEAD */
+.eyebrow{color:var(--amber);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:16px;display:block}
+.sh h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:760px}
+.sh p{color:var(--mut);max-width:560px;margin-top:18px;font-weight:300}
+.sh{margin-bottom:60px}
+
+/* SERVIÇOS */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;backdrop-filter:blur(14px);overflow:hidden;transition:.4s;transform-style:preserve-3d;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,180,0,.16),transparent 45%);opacity:0;transition:.4s}
+.card:hover{border-color:rgba(255,180,0,.45)}
+.card:hover::before{opacity:1}
+.card .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:rgba(255,180,0,.1);border:1px solid rgba(255,180,0,.3);margin-bottom:22px;color:var(--amber)}
+.card svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.25rem;margin-bottom:10px}
+.card p{font-size:.9rem;color:var(--mut);font-weight:300}
+.card .n{position:absolute;right:20px;top:16px;font:700 .8rem 'Space Grotesk';color:rgba(255,255,255,.18)}
+.card.big{grid-column:span 2}
+
+/* ESPECIALIDADES */
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sp{padding:40px 32px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));backdrop-filter:blur(14px);transition:.4s}
+.sp:hover{transform:translateY(-8px);border-color:rgba(34,211,238,.5)}
+.sp .big{font:700 4rem 'Space Grotesk';background:linear-gradient(180deg,rgba(255,255,255,.35),transparent);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.sp h3{font-size:1.5rem;margin:12px 0}
+.sp ul{list-style:none;color:var(--mut);font-size:.92rem}
+.sp li{padding:7px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.sp li::before{content:"→";color:var(--cyan)}
+
+/* PROCESSO */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:28px;left:5%;right:5%;height:2px;background:linear-gradient(90deg,transparent,var(--amber),var(--cyan),transparent);opacity:.5}
+.st{position:relative;padding-top:0}
+.st .dot{width:58px;height:58px;border-radius:50%;background:var(--bg2);border:2px solid var(--amber);display:grid;place-items:center;font:700 1.1rem 'Space Grotesk';color:var(--amber);margin-bottom:24px;box-shadow:0 0 30px rgba(255,180,0,.3);position:relative;z-index:1}
+.st h3{font-size:1.2rem;margin-bottom:8px}
+.st p{color:var(--mut);font-size:.92rem;font-weight:300}
+
+/* NUMEROS */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;padding:50px 20px;border:1px solid var(--line);border-radius:28px;background:var(--card);backdrop-filter:blur(14px)}
+.nums b{display:block;font:700 clamp(2.4rem,5vw,3.8rem) 'Space Grotesk';background:linear-gradient(135deg,var(--amber),var(--amber2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums span{color:var(--mut);font-size:.9rem}
+
+/* FAQ */
+.faq{max-width:820px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--card);backdrop-filter:blur(14px);margin-bottom:12px;padding:0 24px;transition:.3s}
+details[open]{border-color:rgba(255,180,0,.4)}
+summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:500;display:flex;justify-content:space-between;gap:16px;font-family:'Space Grotesk';font-size:1.08rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--amber);font-size:1.5rem;line-height:1;transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:22px;color:var(--mut);font-weight:300;font-size:.95rem}
+
+/* CONTATO */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center;padding:56px;border-radius:32px;border:1px solid rgba(255,180,0,.25);background:linear-gradient(135deg,rgba(255,180,0,.1),rgba(18,26,44,.7) 55%);backdrop-filter:blur(18px)}
+.contact h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
+.contact p{color:var(--mut);font-weight:300}
+.info{margin-top:28px;display:grid;gap:12px;font-size:.95rem}
+.info div{display:flex;gap:12px;align-items:center;color:var(--txt)}
+.info em{font-style:normal;color:var(--amber)}
+form{display:grid;gap:14px}
+input,select,textarea{width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(7,11,20,.7);color:var(--txt);font:inherit;font-size:.95rem;outline:none;transition:.3s}
+input:focus,select:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,180,0,.12)}
+select option{background:#0c1220}
+textarea{resize:vertical;min-height:100px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+footer{padding:50px 0 40px;border-top:1px solid var(--line);background:rgba(7,11,20,.85);backdrop-filter:blur(10px);color:var(--mut);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.5);transition:.3s}
+.wa:hover{transform:scale(1.1) rotate(-6deg)}
+.wa svg{width:32px;height:32px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .spec,.contact{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:40px}.steps::before{display:none}
+  .nums{grid-template-columns:1fr 1fr;row-gap:30px}
+  .contact{padding:34px 24px}
+}
+@media (max-width:760px){
+  section{padding:80px 0}
+  .burger{display:block}
+  nav{position:fixed;inset:74px 0 auto 0;background:rgba(7,11,20,.96);backdrop-filter:blur(16px);padding:24px 6%;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.4s}
+  nav.open{transform:none}
+  nav ul{flex-direction:column;gap:18px;font-size:1.05rem}
+  .hdr-cta{display:none}
+  .grid,.steps,.row{grid-template-columns:1fr}
+  .card.big{grid-column:auto}
+  .hero{text-align:left}
+  .scroll{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="fallback"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><i>C</i><span>Cássila<small>Engenharia &amp; Segurança</small></span></a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#areas">Especialidades</a></li>
+        <li><a href="#processo">Como trabalhamos</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a href="#contato" class="btn pri hdr-cta">Solicitar orçamento</a>
+    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <span class="tag">Engenharia · Segurança · Conformidade</span>
+    <h1>Sua empresa <span class="grad">segura</span>, regular e preparada para crescer.</h1>
+    <p class="lead">Segurança do trabalho, engenharia do trabalho e engenharia civil em um só lugar: laudos técnicos, programas legais, treinamentos e vistorias que protegem pessoas e evitam multas e passivos trabalhistas.</p>
+    <div class="cta">
+      <a href="#contato" class="btn pri">Solicitar orçamento →</a>
+      <a href="#servicos" class="btn gh">Conhecer serviços</a>
+    </div>
+    <div class="chips"><span>LTCAT</span><span>PGR</span><span>LIP</span><span>CIPA</span><span>ART</span><span>NRs</span></div>
+  </div>
+  <div class="scroll"></div>
+</section>
+
+<div class="marq"><div id="mq"></div></div>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">Nossos serviços</span><h2>Tudo o que sua empresa precisa para estar <span class="grad">em conformidade</span></h2><p>Soluções técnicas elaboradas por profissional habilitado, com linguagem clara e foco em resultado.</p></div>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">Especialidades</span><h2>Três áreas de engenharia, <span class="grad">uma visão completa</span></h2></div>
+    <div class="spec">
+      <div class="sp rv"><div class="big">01</div><h3>Segurança do Trabalho</h3><ul><li>Treinamentos e capacitações em SST</li><li>Implantação e gestão de CIPA</li><li>Programas e inventário de riscos</li><li>Orientação em NRs</li></ul></div>
+      <div class="sp rv"><div class="big">02</div><h3>Engenharia do Trabalho</h3><ul><li>LTCAT e laudos de insalubridade</li><li>Análise de agentes físicos, químicos e biológicos</li><li>Subsídio para PGR, PCMSO e eSocial</li><li>Perícias e pareceres técnicos</li></ul></div>
+      <div class="sp rv"><div class="big">03</div><h3>Engenharia Civil</h3><ul><li>Emissão de ART</li><li>Vistorias técnicas e inspeções</li><li>Laudos e pareceres de edificações</li><li>Acompanhamento técnico de obras</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">Como trabalhamos</span><h2>Do diagnóstico ao <span class="grad">documento assinado</span></h2></div>
+    <div class="steps">
+      <div class="st rv"><div class="dot">1</div><h3>Contato e briefing</h3><p>Entendemos sua atividade, número de colaboradores e demandas legais.</p></div>
+      <div class="st rv"><div class="dot">2</div><h3>Visita técnica</h3><p>Levantamento em campo, medições e avaliação dos ambientes de trabalho.</p></div>
+      <div class="st rv"><div class="dot">3</div><h3>Elaboração</h3><p>Laudos, programas e documentos produzidos e assinados por responsável técnico.</p></div>
+      <div class="st rv"><div class="dot">4</div><h3>Entrega e suporte</h3><p>Apresentação dos resultados, plano de ação e acompanhamento contínuo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="nums rv">
+      <div><b data-n="8">0</b><span>Serviços especializados</span></div>
+      <div><b data-n="3">0</b><span>Áreas de engenharia</span></div>
+      <div><b data-n="38">0</b><span>NRs de referência</span></div>
+      <div><b data-n="100" data-s="%">0</b><span>Foco em conformidade</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">Dúvidas frequentes</span><h2>Respostas <span class="grad">rápidas</span></h2></div>
+    <div class="faq rv">
+      <details><summary>O que é o LTCAT e quem precisa dele?</summary><p>O Laudo Técnico das Condições do Ambiente de Trabalho avalia a exposição a agentes nocivos e embasa a aposentadoria especial. É exigido de empresas que possuem trabalhadores expostos a agentes nocivos à saúde.</p></details>
+      <details><summary>Qual a diferença entre PGR e LTCAT?</summary><p>O PGR (NR-1) gerencia riscos ocupacionais com inventário e plano de ação. O LTCAT é um laudo previdenciário que caracteriza a exposição a agentes nocivos. Os documentos se complementam.</p></details>
+      <details><summary>Toda empresa precisa de CIPA?</summary><p>Depende do grau de risco e do número de empregados (NR-5). Empresas que não atingem o mínimo podem precisar de designado de CIPA. Avaliamos o seu caso e conduzimos a implantação completa.</p></details>
+      <details><summary>Quando é necessária a ART?</summary><p>Sempre que houver serviço de engenharia, como laudos, vistorias, projetos e execuções. A ART registra a responsabilidade técnica perante o CREA.</p></details>
+      <details><summary>Vocês atendem em quais regiões?</summary><p>Atendimento presencial na região e remoto para toda parte, conforme o serviço. Fale conosco e informe sua cidade.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="contact rv">
+      <div>
+        <span class="eyebrow">Fale com a gente</span>
+        <h2>Vamos deixar sua empresa <span class="grad">em dia?</span></h2>
+        <p>Conte o que você precisa e receba um orçamento sem compromisso, direto no WhatsApp.</p>
+        <div class="info">
+          <div><em>◆</em> (00) 00000-0000</div>
+          <div><em>◆</em> contato@seudominio.com.br</div>
+          <div><em>◆</em> CREA/UF 000000 · Cássila, Engenheiro(a)</div>
+        </div>
+      </div>
+      <form id="form">
+        <div class="row"><input id="fn" placeholder="Seu nome" required><input id="fe" placeholder="Empresa"></div>
+        <select id="fs"><option>Treinamentos em SST</option><option>LTCAT</option><option>PGR</option><option>Laudo de Insalubridade (LIP)</option><option>Implantação de CIPA</option><option>Emissão de ART</option><option>Vistoria Técnica</option><option>Laudos técnicos</option><option>Outro / não sei ainda</option></select>
+        <textarea id="fm" placeholder="Descreva rapidamente sua necessidade"></textarea>
+        <button class="btn pri" type="submit" style="justify-content:center">Enviar pelo WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Cássila — Engenharia &amp; Segurança do Trabalho. Todos os direitos reservados.</span><span>Segurança do Trabalho · Engenharia do Trabalho · Engenharia Civil</span></div></footer>
+
+<a class="wa" id="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.6 1.9 6.5L3 29l7.2-1.9c1.8 1 3.8 1.500 5.800 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.300 1.100 1.100-4.100-.3-.4a10 10 0 0 1-1.600-5.400C5.400 10 10.200 5.400 16 5.400s10.600 4.600 10.600 10.200S21.800 25.800 16 25.800zm5.800-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400s-1.200 1.100-1.200 2.800 1.200 3.300 1.400 3.500 2.400 3.700 5.900 5.200c2.200.9 3 1 4.100.8.700-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ====== CONFIG: troque pelos seus dados ====== */
+const WHATS = '5500000000000'; // DDI + DDD + número, só dígitos
+
+/* ====== DADOS ====== */
+const ico = {
+  edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  lip:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+  ltcat:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/>',
+  pgr:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  cipa:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6M15 14c3 0 6 1.500 6 5"/>',
+  art:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  vis:'<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7M3 21h18"/>'
+};
+const S=[
+ ['edu','Treinamentos em SST','Capacitações e reciclagens conforme as NRs: NR-35, NR-10, NR-33, NR-18, brigada de incêndio, integração e mais.',1],
+ ['doc','Elaboração de Laudos','Laudos técnicos de engenharia e segurança com embasamento normativo e assinatura de responsável técnico.',1],
+ ['lip','Laudo LIP — Insalubridade','Avaliação qualitativa e quantitativa de agentes nocivos para caracterizar e classificar o grau de insalubridade.',0],
+ ['ltcat','LTCAT','Laudo para aposentadoria especial: reconhecimento da exposição a agentes nocivos e subsídio ao PPP.',0],
+ ['pgr','PGR','Programa de Gerenciamento de Riscos com inventário, avaliação e plano de ação, conforme a NR-1.',0],
+ ['cipa','Implantação de CIPA','Dimensionamento, eleição, posse e treinamento dos membros, com toda a documentação regular.',0],
+ ['art','Emissão de ART','Anotação de Responsabilidade Técnica para laudos, vistorias, projetos e serviços de engenharia.',0],
+ ['vis','Vistorias Técnicas','Inspeções em edificações e ambientes de trabalho, com relatório fotográfico e recomendações.',0]
+];
+const cards=document.getElementById('cards');
+S.forEach((s,i)=>{
+  const d=document.createElement('article');
+  d.className='card rv'+(s[3]?' big':'');
+  d.style.transitionDelay=(i%4)*80+'ms';
+  d.innerHTML=`<span class="n">0${i+1}</span><div class="ic"><svg viewBox="0 0 24 24">${ico[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p>`;
+  cards.appendChild(d);
+});
+const words=['Treinamentos SST','LTCAT','PGR','Laudo de Insalubridade','CIPA','ART','Vistoria Técnica','Engenharia Civil'];
+document.getElementById('mq').innerHTML=[...words,...words].map(w=>`<span>${w}</span><b>✦</b>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('wa').href=`https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Gostaria de um orçamento.')}`;
+
+/* ====== UI ====== */
+const hd=document.getElementById('hd'),nav=document.getElementById('nav');
+document.getElementById('burger').onclick=()=>nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(c=>{const t=+c.dataset.n,s=c.dataset.s||'';let n=0;const st=performance.now();
+   (function f(now){const p=Math.min((now-st)/1400,1);c.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)})(st)});}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{
+  const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+  c.style.transform=`perspective(800px) rotateX(${(.5-y/r.height)*8}deg) rotateY(${(x/r.width-.5)*8}deg) translateY(-4px)`;
+}));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointerleave',()=>c.style.transform=''));
+
+document.getElementById('form').onsubmit=e=>{
+  e.preventDefault();
+  const m=`Olá! Me chamo ${fn.value}${fe.value?' da empresa '+fe.value:''}. Tenho interesse em: ${fs.value}.${fm.value?'\n'+fm.value:''}`;
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(m)}`,'_blank');
+};
+
+/* ====== THREE.JS ====== */
+const canvas=document.getElementById('bg');
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'}); }catch(e){ canvas.style.display='none'; }
+if(renderer){
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x070b14,.035);
+const cam=new THREE.PerspectiveCamera(45,1,.1,200);
+
+scene.add(new THREE.HemisphereLight(0x88aaff,0x101428,.9));
+const key=new THREE.DirectionalLight(0xffd9a0,2.6);key.position.set(5,8,6);scene.add(key);
+const rim=new THREE.PointLight(0x22d3ee,60,30);rim.position.set(-6,3,-4);scene.add(rim);
+const warm=new THREE.PointLight(0xff7a00,40,25);warm.position.set(4,-2,4);scene.add(warm);
+
+const root=new THREE.Group();scene.add(root);
+
+/* -- Capacete -- */
+const hat=new THREE.Group();
+const yellow=new THREE.MeshPhysicalMaterial({color:0xffb400,roughness:.28,metalness:.05,clearcoat:1,clearcoatRoughness:.15});
+const dark=new THREE.MeshStandardMaterial({color:0x1a1d26,roughness:.6});
+const dome=new THREE.Mesh(new THREE.SphereGeometry(1.15,64,40,0,Math.PI*2,0,Math.PI/2),yellow);
+dome.scale.set(1,.92,1.1);hat.add(dome);
+const brim=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,.07,64),yellow);brim.scale.set(1,1,1.1);brim.position.y=-.01;hat.add(brim);
+const visor=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.3,.07,64,1,false,-Math.PI*.42,Math.PI*.84),yellow);
+visor.scale.set(1,1,1.1);visor.position.set(0,-.02,.0);hat.add(visor);
+const front=new THREE.Mesh(new THREE.BoxGeometry(1.75,.07,.55),yellow);front.position.set(0,-.02,1.45);front.scale.z=1;
+front.geometry.translate(0,0,0);hat.add(front);
+for(let i=-1;i<=1;i++){ // nervuras do capacete
+  const r=new THREE.Mesh(new THREE.TorusGeometry(1.17,.055,16,64,Math.PI),yellow);
+  r.scale.set(1,.92,1.1);r.rotation.y=Math.PI/2;r.position.x=i*.36;r.scale.x=1;
+  const s=1-Math.abs(i)*.0; r.rotation.set(0,Math.PI/2,0);
+  const rr=new THREE.Mesh(new THREE.TorusGeometry(1.17*Math.sqrt(1-(i*.36/1.17)**2),.05,16,64,Math.PI),yellow);
+  rr.rotation.y=Math.PI/2;rr.position.x=i*.36;rr.scale.set(1,.92,1.1);hat.add(rr);
+}
+const band=new THREE.Mesh(new THREE.TorusGeometry(1.08,.045,12,64),dark);band.rotation.x=Math.PI/2;band.position.y=-.05;band.scale.set(1,1.1,1);hat.add(band);
+const logo=new THREE.Mesh(new THREE.CircleGeometry(.2,32),new THREE.MeshBasicMaterial({color:0x111111}));
+logo.position.set(0,.45,1.22);logo.rotation.x=-.5;hat.add(logo);
+hat.position.set(0,4.9,0);hat.rotation.x=.12;hat.scale.setScalar(.85);
+root.add(hat);
+
+/* -- Edifício em construção -- */
+const bld=new THREE.Group();root.add(bld);
+const floors=6,fh=.95,cols=3,sp=1.7;
+const lineA=new THREE.LineBasicMaterial({color:0x22d3ee,transparent:true,opacity:.85});
+const lineB=new THREE.LineBasicMaterial({color:0xffb400,transparent:true,opacity:.9});
+const slabs=[];
+const slabMat=new THREE.MeshStandardMaterial({color:0x13203a,roughness:.5,metalness:.4,transparent:true,opacity:.8});
+for(let f=0;f<=floors;f++){
+  const y=f*fh;
+  const slab=new THREE.Mesh(new THREE.BoxGeometry(cols*sp+.3,.1,cols*sp+.3),slabMat);
+  slab.position.y=y;bld.add(slab);slabs.push(slab);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry),lineB);e.position.y=y;bld.add(e);
+}
+const colGeo=new THREE.BoxGeometry(.14,fh*floors,.14);
+for(let i=0;i<=cols;i++)for(let j=0;j<=cols;j++){
+  const c=new THREE.Mesh(colGeo,new THREE.MeshStandardMaterial({color:0x2a3a5c,metalness:.6,roughness:.35}));
+  c.position.set((i-cols/2)*sp,fh*floors/2,(j-cols/2)*sp);bld.add(c);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(colGeo),lineA);e.position.copy(c.position);bld.add(e);
+}
+// contraventamento (cruzes) em uma face
+const xm=new THREE.LineBasicMaterial({color:0xff7a00,transparent:true,opacity:.6});
+for(let f=0;f<floors;f++){
+  const pts=[];const z=-cols*sp/2,x0=-cols*sp/2,x1=cols*sp/2;
+  pts.push(new THREE.Vector3(x0,f*fh,z),new THREE.Vector3(x1,(f+1)*fh,z),new THREE.Vector3(x1,f*fh,z),new THREE.Vector3(x0,(f+1)*fh,z));
+  bld.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),xm));
+}
+// grua simples
+const crane=new THREE.Group();
+const cm=new THREE.LineBasicMaterial({color:0xffb400});
+const mast=new THREE.Mesh(new THREE.BoxGeometry(.1,fh*floors+2.4,.1),new THREE.MeshStandardMaterial({color:0xffb400,roughness:.4}));
+mast.position.set(3.4,(fh*floors+2.4)/2,0);crane.add(mast);
+const jib=new THREE.Mesh(new THREE.BoxGeometry(5,.08,.08),new THREE.MeshStandardMaterial({color:0xffb400}));
+jib.position.set(1.2,fh*floors+2.4,0);crane.add(jib);
+const cab=new THREE.Mesh(new THREE.BoxGeometry(.4,.4,.4),dark);cab.position.set(3.4,fh*floors+2.15,0);crane.add(cab);
+const cable=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.6),new THREE.MeshBasicMaterial({color:0xffffff}));
+const hook=new THREE.Group();hook.position.set(-.6,fh*floors+2.4,0);cable.position.y=-.8;hook.add(cable);
+const load=new THREE.Mesh(new THREE.BoxGeometry(.5,.3,.5),new THREE.MeshStandardMaterial({color:0x22d3ee,emissive:0x0a5560,roughness:.4}));load.position.y=-1.7;hook.add(load);
+crane.add(hook);crane.position.set(.0,0,0);bld.add(crane);
+bld.position.y=-2.6;
+
+// anel de varredura (vistoria)
+const scan=new THREE.Mesh(new THREE.TorusGeometry(3.6,.025,8,128),new THREE.MeshBasicMaterial({color:0x34d399,transparent:true,opacity:.9}));
+scan.rotation.x=Math.PI/2;bld.add(scan);
+const scanDisc=new THREE.Mesh(new THREE.RingGeometry(.2,3.6,64),new THREE.MeshBasicMaterial({color:0x34d399,transparent:true,opacity:.07,side:THREE.DoubleSide}));
+scanDisc.rotation.x=-Math.PI/2;bld.add(scanDisc);
+
+// chão em grade
+const grid=new THREE.GridHelper(40,40,0x22d3ee,0x16223a);
+grid.position.y=-2.7;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+
+/* -- Partículas -- */
+const N=900,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*40;pos[i*3+1]=(Math.random()-.5)*24;pos[i*3+2]=(Math.random()-.5)*30-4}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const parts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffb400,size:.05,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending}));
+scene.add(parts);
+
+/* -- Resize / layout -- */
+function layout(){
+  const w=innerWidth,h=innerHeight;
+  renderer.setSize(w,h,false);cam.aspect=w/h;
+  const mobile=w<820;
+  root.position.set(mobile?0:3.4,mobile?2.3:-.2,mobile?-3:0);
+  root.scale.setScalar(mobile?.5:.78);
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize',layout);layout();
+
+/* -- Interação -- */
+let mx=0,my=0,tx=0,ty=0,prog=0,tp=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  tp=max>0?scrollY/max:0;
+  hd.classList.toggle('scrolled',scrollY>30);
+  const hero=Math.min(scrollY/(innerHeight*.9),1);
+  canvas.style.opacity=((innerWidth<820?.55:1)-hero*(innerWidth<820?.35:.72)).toFixed(2);
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const clock=new THREE.Clock();
+let visible=true;
+document.addEventListener('visibilitychange',()=>visible=!document.hidden);
+function tick(){
+  requestAnimationFrame(tick);
+  if(!visible)return;
+  const t=reduce?0:clock.getElapsedTime();
+  mx+=(tx-mx)*.05;my+=(ty-my)*.05;prog+=(tp-prog)*.06;
+
+  hat.position.y=4.9+Math.sin(t*1.2)*.12;
+  hat.rotation.y=t*.5+prog*4;
+  bld.rotation.y=-.6+t*.12+prog*Math.PI*2;
+  hook.position.x=-.6+Math.sin(t*.6)*1.3;
+  hook.position.y=fh*floors+2.4;
+  const ph=(t*.28)%1;
+  scan.position.y=scanDisc.position.y=ph*fh*floors;
+  scan.material.opacity=.9*(1-Math.abs(ph-.5)*1.4);
+  scanDisc.material.opacity=.09*(1-ph);
+  parts.rotation.y=t*.015+prog*.6;
+  parts.position.y=prog*3;
+  grid.position.z=(t*.4)%1;
+
+  cam.position.set(mx*2.2,1.4-my*1.4+prog*2.5,11-prog*2.5);
+  cam.lookAt(0,1.6+prog*.5,0);
+  renderer.render(scene,cam);
+}
+tick();
+}
+</script>
+</body>
+</html>
