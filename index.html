@@ -214,8 +214,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
   <div class="wrap">
     <div class="sh rv"><span class="eyebrow">Especialidades</span><h2>Três áreas de engenharia, <span class="grad">uma visão completa</span></h2></div>
     <div class="spec">
-      <div class="sp rv"><div class="big">01</div><h3>Segurança do Trabalho</h3><ul><li>Treinamentos e capacitações em SST</li><li>Implantação e gestão de CIPA</li><li>Programas e inventário de riscos</li><li>Orientação em NRs</li></ul></div>
-      <div class="sp rv"><div class="big">02</div><h3>Engenharia do Trabalho</h3><ul><li>LTCAT e laudos de insalubridade</li><li>Análise de agentes físicos, químicos e biológicos</li><li>Subsídio para PGR, PCMSO e eSocial</li><li>Perícias e pareceres técnicos</li></ul></div>
+      <div class="sp rv"><div class="big">01</div><h3>Segurança do Trabalho</h3><ul><li>Treinamentos e capacitações em SST</li><li>Implantação e gestão de CIPA</li><li>Programas e inventário de riscos</li><li>APR – Análise Preliminar de Risco</li><li>PCA e PPR</li></ul></div>
+      <div class="sp rv"><div class="big">02</div><h3>Engenharia do Trabalho</h3><ul><li>LTCAT e laudos de insalubridade</li><li>Análise de agentes físicos, químicos e biológicos</li><li>Subsídio para PGR, PCMSO e eSocial</li><li>AET e AEP – Ergonomia</li><li>Perícias e pareceres técnicos</li></ul></div>
       <div class="sp rv"><div class="big">03</div><h3>Engenharia Civil</h3><ul><li>Emissão de ART</li><li>Vistorias técnicas e inspeções</li><li>Laudos e pareceres de edificações</li><li>Acompanhamento técnico de obras</li></ul></div>
     </div>
   </div>
@@ -236,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 <section>
   <div class="wrap">
     <div class="nums rv">
-      <div><b data-n="8">0</b><span>Serviços especializados</span></div>
+      <div><b data-n="13">0</b><span>Serviços especializados</span></div>
       <div><b data-n="3">0</b><span>Áreas de engenharia</span></div>
       <div><b data-n="38">0</b><span>NRs de referência</span></div>
       <div><b data-n="100" data-s="%">0</b><span>Foco em conformidade</span></div>
@@ -274,7 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
       </div>
       <form id="form">
         <div class="row"><input id="fn" placeholder="Seu nome" required><input id="fe" placeholder="Empresa"></div>
-        <select id="fs"><option>Treinamentos em SST</option><option>LTCAT</option><option>PGR</option><option>Laudo de Insalubridade (LIP)</option><option>Implantação de CIPA</option><option>Emissão de ART</option><option>Vistoria Técnica</option><option>Laudos técnicos</option><option>Outro / não sei ainda</option></select>
+        <select id="fs"><option>Treinamentos em SST</option><option>LTCAT</option><option>PGR</option><option>Laudo de Insalubridade (LIP)</option><option>Implantação de CIPA</option><option>Emissão de ART</option><option>Vistoria Técnica</option><option>AET / AEP (Ergonomia)</option><option>PCA / PPR</option><option>APR</option><option>Laudos técnicos</option><option>Outro / não sei ainda</option></select>
         <textarea id="fm" placeholder="Descreva rapidamente sua necessidade"></textarea>
         <button class="btn pri" type="submit" style="justify-content:center">Enviar pelo WhatsApp →</button>
       </form>
@@ -302,17 +302,23 @@ const ico = {
   pgr:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
   cipa:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6M15 14c3 0 6 1.500 6 5"/>',
   art:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  ergo:'<circle cx="12" cy="5" r="2"/><path d="M12 7v6l-3 5M12 13l4 5M8 10h8"/>',
+  aud:'<path d="M6 10a6 6 0 0 1 12 0c0 3-2 4-2 7a3 3 0 0 1-6 0"/><path d="M10 10a2 2 0 0 1 4 0"/>',
+  apr:'<path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 13l2 2 4-4"/>',
   vis:'<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7M3 21h18"/>'
 };
 const S=[
- ['edu','Treinamentos em SST','Capacitações e reciclagens conforme as NRs: NR-35, NR-10, NR-33, NR-18, brigada de incêndio, integração e mais.',1],
+ ['edu','Treinamentos em SST','Capacitações e reciclagens conforme as NRs: NR-35, NR-33, NR-18, brigada de incêndio, integração e mais.',1],
  ['doc','Elaboração de Laudos','Laudos técnicos de engenharia e segurança com embasamento normativo e assinatura de responsável técnico.',1],
  ['lip','Laudo LIP — Insalubridade','Avaliação qualitativa e quantitativa de agentes nocivos para caracterizar e classificar o grau de insalubridade.',0],
  ['ltcat','LTCAT','Laudo para aposentadoria especial: reconhecimento da exposição a agentes nocivos e subsídio ao PPP.',0],
  ['pgr','PGR','Programa de Gerenciamento de Riscos com inventário, avaliação e plano de ação, conforme a NR-1.',0],
  ['cipa','Implantação de CIPA','Dimensionamento, eleição, posse e treinamento dos membros, com toda a documentação regular.',0],
  ['art','Emissão de ART','Anotação de Responsabilidade Técnica para laudos, vistorias, projetos e serviços de engenharia.',0],
- ['vis','Vistorias Técnicas','Inspeções em edificações e ambientes de trabalho, com relatório fotográfico e recomendações.',0]
+ ['vis','Vistorias Técnicas','Inspeções em edificações e ambientes de trabalho, com relatório fotográfico e recomendações.',0],
+ ['ergo','AET e AEP','Análise Ergonômica do Trabalho e Avaliação Ergonômica Preliminar: adequação de postos, mobiliário e organização do trabalho.',1],
+ ['aud','PCA e PPR','Programa de Conservação Auditiva e Programa de Proteção Respiratória para controlar a exposição ao ruído e a agentes inaláveis.',1],
+ ['apr','APR','Análise Preliminar de Risco: identificação de perigos e definição de medidas de controle antes de tarefas críticas.',1]
 ];
 const cards=document.getElementById('cards');
 S.forEach((s,i)=>{
@@ -322,7 +328,7 @@ S.forEach((s,i)=>{
   d.innerHTML=`<span class="n">0${i+1}</span><div class="ic"><svg viewBox="0 0 24 24">${ico[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p>`;
   cards.appendChild(d);
 });
-const words=['Treinamentos SST','LTCAT','PGR','Laudo de Insalubridade','CIPA','ART','Vistoria Técnica','Engenharia Civil'];
+const words=['Treinamentos SST','LTCAT','PGR','Laudo de Insalubridade','CIPA','ART','Vistoria Técnica','AET e AEP','PCA e PPR','APR','Engenharia Civil'];
 document.getElementById('mq').innerHTML=[...words,...words].map(w=>`<span>${w}</span><b>✦</b>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.getElementById('wa').href=`https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Gostaria de um orçamento.')}`;
