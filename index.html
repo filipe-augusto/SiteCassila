@@ -12,6 +12,19 @@
   gtag('js', new Date());
 </script>
 <!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) - Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18661072381"></script>
+<script>
+  gtag('config', 'AW-18661072381');
+
+  // Conversão do Google Ads: contato pelo WhatsApp (clique em link ou envio do formulário)
+  function conversaoWhatsApp(){
+    gtag('event', 'conversion', {'send_to': 'AW-18661072381/L2y5CMqm99YdEP27pcJF'});
+  }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('a[href*="wa.me"]')) conversaoWhatsApp();
+  });
+</script>
 <title>Segurança do Trabalho & Engenharia | LTCAT, PGR, Laudos, CIPA, ART e Treinamentos</title>
 <meta name="description" content="Segurança do trabalho, engenharia do trabalho e engenharia civil: treinamentos SST, LTCAT, PGR, laudo de insalubridade, implantação de CIPA, emissão de ART e vistorias técnicas.">
 <meta name="theme-color" content="#070b14">
@@ -365,6 +378,7 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointerleave',
 document.getElementById('form').onsubmit=e=>{
   e.preventDefault();
   const m=`Olá! Me chamo ${fn.value}${fe.value?' da empresa '+fe.value:''}. Tenho interesse em: ${fs.value}.${fm.value?'\n'+fm.value:''}`;
+  conversaoWhatsApp();
   window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(m)}`,'_blank');
 };
 
